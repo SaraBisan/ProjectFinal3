@@ -176,7 +176,27 @@ function sendOrder() {
     document.getElementById("orderModal").style.display = "flex";
 }
 
+function updatePickup() {
+    let pickupRadios = document.getElementsByName("pickup");
 
+    // מסתירים את כל תמונות האיסוף
+    document.getElementById("imgTakeaway").style.display = "none";
+    document.getElementById("imgSit").style.display = "none";
+
+    // מציגים את התמונה של האפשרות שנבחרה
+    for (let i = 0; i < pickupRadios.length; i++) {
+        if (pickupRadios[i].checked == true) {
+            if (pickupRadios[i].value == "לקחת") {
+                document.getElementById("imgTakeaway").style.display = "block";
+            }
+            if (pickupRadios[i].value == "לשבת") {
+                document.getElementById("imgSit").style.display = "block";
+            }
+        }
+    }
+
+    checkForm();   // ממשיכים לבדוק אם הכפתור יכול להידלק
+}
 // ===================== סגירת חלון הסיכום =====================
 // ===================== סגירת חלון הסיכום ואיפוס הטופס =====================
 function closeModal() {
@@ -186,6 +206,7 @@ function closeModal() {
     // מנקים את תיבת הטקסט וההערות
     document.getElementById("customerName").value = "";
     document.getElementById("notes").value = "";
+ 
 
     // מבטלים את כל הסימונים (רדיו וצ'ק-בוקס)
     let allInputs = document.getElementsByTagName("input");
@@ -212,8 +233,10 @@ function closeModal() {
     pizza.src = "";
     pizza.style.display = "none";
     document.getElementById("toppingsLayer").innerHTML = "";
+    // מסתירים גם את תמונות האיסוף
+    document.getElementById("imgTakeaway").style.display = "none";
+    document.getElementById("imgSit").style.display = "none";
 
     // מחזירים את הכפתור למצב מושבת ומעומעם
     checkForm();
 }
- 

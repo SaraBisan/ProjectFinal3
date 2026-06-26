@@ -63,8 +63,8 @@
             <div class="card">
                 <div class="cardHeader">איסוף <span class="req">*</span></div>
                 <div class="cardBody">
-                    <label><input type="radio" name="pickup" value="לקחת" onclick="checkForm()" /> לקחת</label>
-                    <label><input type="radio" name="pickup" value="לשבת" onclick="checkForm()" /> לשבת</label>
+                    <label><input type="radio" name="pickup" value="לקחת" onclick="updatePickup()" /> לקחת</label>
+                    <label><input type="radio" name="pickup" value="לשבת" onclick="updatePickup()" /> לשבת</label>
                 </div>
             </div>
 
@@ -103,7 +103,11 @@
                     <img id="imgTea"    class="drinkImg" src="images/tea.png"    alt="תה" />
                     <img id="imgCoffee" class="drinkImg" src="images/coffee%20(2).png" alt="קפה" />
                 </div>
-
+                <!-- שורה 3: איסוף -->
+                <div class="imgRow">
+                    <img id="imgTakeaway" class="pickupImg" src="images/takeAway.png" alt="לקחת" />
+                    <img id="imgSit"      class="pickupImg" src="images/sit.png"      alt="לשבת" />
+                </div>
             </div>
             <!-- הריבוע התחתון: תמונת הפיצה + התוספות עליה -->
             <div id="dishSummary" class="dishSummary">
